@@ -1,7 +1,7 @@
 {
   "name": "kinsecours-autorites",
   "productName": "KinSecours Autorités",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "KinSecours – Espace autorités (centre de contrôle) pour Mac et Windows",
   "main": "main.js",
   "author": "DÉVELOP TM",
@@ -20,18 +20,41 @@
     "appId": "cd.kinsecours.autorites",
     "productName": "KinSecours Autorités",
     "copyright": "© DÉVELOP TM",
-    "artifactName": "KinSecours-Autorites-${version}-${os}.${ext}",
-    "directories": { "buildResources": "build", "output": "dist" },
-    "files": ["main.js", "offline.html", "package.json"],
+    "artifactName": "KinSecours-Autorites-${os}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "offline.html",
+      "package.json"
+    ],
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
       "category": "public.app-category.productivity",
       "icon": "build/icon.png",
       "identity": null
     },
-    "dmg": { "title": "KinSecours Autorités" },
+    "dmg": {
+      "title": "KinSecours Autorités"
+    },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png"
     },
     "nsis": {

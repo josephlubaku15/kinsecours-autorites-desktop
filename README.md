@@ -8,8 +8,10 @@ notifications du système. La console étant en ligne, l'application est toujour
 
 Onglet **Releases** de ce dépôt :
 
-- **Mac** : `KinSecours-Autorites-<version>-mac.dmg`
-- **Windows** : `KinSecours-Autorites-<version>-win.exe`
+- **Mac** : `KinSecours-Autorites-mac.dmg`
+- **Windows** : `KinSecours-Autorites-win.exe`
+
+Page de téléchargement : https://kinsecours.vercel.app/telecharger/
 
 ## Installer
 
