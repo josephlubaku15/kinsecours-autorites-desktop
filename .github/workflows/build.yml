@@ -1,0 +1,66 @@
+name: Installeurs Mac et Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: --mac
+            files: dist/*.dmg
+          - os: windows-latest
+            target: --win
+            files: dist/*.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Icône (depuis la console en ligne)
+        shell: bash
+        run: curl -fsSL -o build/icon.png https://kinsecours-admin.vercel.app/icon-512.png
+      - name: Dépendances
+        run: npm install --no-audit --no-fund
+      - name: Construction
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder ${{ matrix.target }} --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installeur-${{ matrix.os }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: KinSecours Autorités ${{ steps.v.outputs.version }}
+          make_latest: true
+          body: |
+            Installeurs de l'espace autorités KinSecours.
+            - Mac : fichier .dmg (Mac Intel et Apple Silicon)
+            - Windows : fichier .exe (Windows 10 et 11, 64 bits)
+          files: out/*
