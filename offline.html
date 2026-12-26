@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>KinSecours – Pas de connexion</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #0B1F4B; color: #fff; font-family: 'Public Sans', -apple-system, 'Segoe UI', system-ui, sans-serif; }
+  main { max-width: 460px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .flag { display: flex; height: 4px; width: 120px; } .flag i { display: block; }
+  .flag i:nth-child(1) { flex: 6; background: #1C7CD6; } .flag i:nth-child(2) { flex: 1; background: #F2C200; } .flag i:nth-child(3) { flex: 3; background: #C8161D; }
+  h1 { margin: 6px 0 0; font-size: 28px; font-weight: 700; }
+  p { margin: 0; color: #C9D3E6; font-size: 15px; line-height: 1.6; }
+  button { align-self: flex-start; margin-top: 8px; height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: #fff; color: #0B1F4B; font: 700 15px inherit; cursor: pointer; }
+  small { color: #9FB0D3; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1>Pas de connexion Internet</h1>
+  <p>L'espace autorités a besoin d'Internet pour recevoir les alertes. Vérifiez le Wi-Fi ou le câble réseau.</p>
+  <button id="r">Réessayer</button>
+  <small id="s">Nouvel essai automatique dans 15 secondes.</small>
+</main>
+<script>
+  const u = new URLSearchParams(location.search).get('u') || 'https://kinsecours-admin.vercel.app/';
+  const go = () => { location.href = u; };
+  document.getElementById('r').onclick = go;
+  let n = 15; setInterval(() => { n--; if (n <= 0) go(); else document.getElementById('s').textContent = `Nouvel essai automatique dans ${n} secondes.`; }, 1000);
+</script>
+</body>
+</html>
