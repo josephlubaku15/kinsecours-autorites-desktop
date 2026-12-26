@@ -28,7 +28,7 @@ jobs:
           node-version: 20
       - name: Icône (depuis la console en ligne)
         shell: bash
-        run: curl -fsSL -o build/icon.png https://kinsecours-admin.vercel.app/icon-512.png
+        run: mkdir -p build && curl -fsSL --retry 3 -o build/icon.png https://kinsecours-admin.vercel.app/icon-512.png
       - name: Dépendances
         run: npm install --no-audit --no-fund
       - name: Construction
