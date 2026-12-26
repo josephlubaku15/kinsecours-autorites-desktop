@@ -1,10 +1,10 @@
 {
   "name": "kinsecours-autorites",
   "productName": "KinSecours Autorités",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "KinSecours – Espace autorités (centre de contrôle) pour Mac et Windows",
   "main": "main.js",
-  "author": "DÉVELOP TM",
+  "author": "KinSecours",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
@@ -19,7 +19,7 @@
   "build": {
     "appId": "cd.kinsecours.autorites",
     "productName": "KinSecours Autorités",
-    "copyright": "© DÉVELOP TM",
+    "copyright": "© KinSecours",
     "artifactName": "KinSecours-Autorites-${os}.${ext}",
     "directories": {
       "buildResources": "build",
